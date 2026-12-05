@@ -1,0 +1,65 @@
+name: CI
+
+# The kit matches the engine's ai/kit, and both installers work on a fresh folder and on a folder that already has
+# its own AGENTS.md (kept, never overwritten).
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  kit-matches-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: khaledkamara/Attritect
+          path: engine
+      - name: kit/ is the engine's ai/kit
+        shell: pwsh
+        run: ./scripts/sync.ps1 -EngineKit engine/ai/kit -Check
+
+  install:
+    strategy:
+      matrix:
+        os: [ ubuntu-latest, windows-latest, macos-latest ]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pack
+        shell: pwsh
+        run: ./scripts/pack.ps1
+      - name: PowerShell installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $fresh = Join-Path $env:RUNNER_TEMP 'ps-fresh'; New-Item -ItemType Directory $fresh | Out-Null
+          ./install.ps1 -Source dist/attritect-ai-kit.zip -Path $fresh
+          if ((Get-ChildItem $fresh -Recurse -File -Force).Count -ne (Get-ChildItem kit -Recurse -File -Force).Count) { throw 'not every file was installed' }
+
+          $own = Join-Path $env:RUNNER_TEMP 'ps-own'; New-Item -ItemType Directory $own | Out-Null
+          Set-Content (Join-Path $own 'AGENTS.md') 'my own rules'
+          ./install.ps1 -Source kit -Path $own -Tool cursor
+          if ((Get-Content (Join-Path $own 'AGENTS.md') -Raw).Trim() -ne 'my own rules') { throw 'AGENTS.md was overwritten' }
+          foreach ($f in 'AGENTS.md.attritect-new', '.cursor/rules/attritect.mdc', '.claude/skills/attritect-install/SKILL.md') {
+            if (-not (Test-Path (Join-Path $own $f))) { throw "missing $f" }
+          }
+          if (Test-Path (Join-Path $own 'CLAUDE.md')) { throw 'CLAUDE.md installed for -Tool cursor' }
+      - name: Bash installer
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          fresh="$RUNNER_TEMP/sh-fresh"
+          bash install.sh --source dist/attritect-ai-kit.zip --path "$fresh"
+          [ "$(find "$fresh" -type f | wc -l)" -eq "$(find kit -type f | wc -l)" ] || { echo 'not every file was installed'; exit 1; }
+
+          own="$RUNNER_TEMP/sh-own"; mkdir -p "$own"; echo 'my own rules' > "$own/AGENTS.md"
+          bash install.sh --source kit --path "$own" --tool copilot
+          [ "$(cat "$own/AGENTS.md")" = 'my own rules' ] || { echo 'AGENTS.md was overwritten'; exit 1; }
+          for f in AGENTS.md.attritect-new .github/copilot-instructions.md .claude/skills/attritect-install/SKILL.md; do
+            [ -f "$own/$f" ] || { echo "missing $f"; exit 1; }
+          done
+          [ ! -e "$own/CLAUDE.md" ] || { echo 'CLAUDE.md installed for --tool copilot'; exit 1; }

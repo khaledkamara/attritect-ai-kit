@@ -1,0 +1,35 @@
+name: Release
+
+# Push a tag v<VERSION> (the version in the VERSION file) to publish a release with attritect-ai-kit.zip attached.
+# The installers download that file; its download count is the kit's install count.
+
+on:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tag matches VERSION
+        shell: bash
+        run: |
+          expected="v$(tr -d '[:space:]' < VERSION)"
+          [ "$GITHUB_REF_NAME" = "$expected" ] || { echo "Tag $GITHUB_REF_NAME doesn't match VERSION ($expected)"; exit 1; }
+      - name: Pack
+        shell: pwsh
+        run: ./scripts/pack.ps1
+      - name: Release notes from CHANGELOG.md
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="## $version" '$0 ~ "^## " { p = (index($0, v) == 1) ; next } p' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "Attritect AI kit $version" > notes.md
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/attritect-ai-kit.zip --title "AI kit $GITHUB_REF_NAME" --notes-file notes.md
