@@ -77,7 +77,7 @@ and copy its contents (including the dot-folders) into your repository.
 
 ## Versions
 
-The kit's version follows the Attritect packages it describes (kit 0.2.x for Attritect 0.2.x). See
+The kit's version follows the Attritect packages it describes (kit 0.3.x for Attritect 0.3.x). See
 [CHANGELOG.md](CHANGELOG.md).
 
 ## Contributing
