@@ -2,6 +2,17 @@
 
 The kit's version follows the Attritect packages it describes: kit 0.2.x is written for Attritect 0.2.x.
 
+## 0.3.2 (2026-12-06)
+
+For Attritect 0.3.2.
+
+- `attritect-add-feature` now has what a typical feature needs (entities, page models, lookups, rules, translations,
+  tests), so an assistant reads one skill for a whole feature instead of all six; it names the skill to open for
+  anything else. Measured: an assistant read every skill up front, and carried ~11k tokens of them in every turn.
+- No migration while the project has none (development creates the tables from the model).
+- Run `dotnet test` as it is, without pipes or log files; edit `.resx` files with the edit tool, not scripts.
+- The API refuses `f.*` filters on fields that aren't `[Search]` (Attritect 0.3.2).
+
 ## 0.3.1 (2026-12-06)
 
 - Build when you need the compiler's answer; run the tests once, when the whole change is written, and again only to
