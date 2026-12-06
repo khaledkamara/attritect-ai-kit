@@ -2,6 +2,12 @@
 
 The kit's version follows the Attritect packages it describes: kit 0.2.x is written for Attritect 0.2.x.
 
+## 0.3.1 (2026-12-06)
+
+- Build when you need the compiler's answer; run the tests once, when the whole change is written, and again only to
+  confirm a fix (`AGENTS.md`, `attritect-add-feature`, `attritect-crud-page`, `attritect-relations`). Before, the
+  kit said to build and test after any change, which cost an assistant many extra turns.
+
 ## 0.3.0 (2026-12-06)
 
 For Attritect 0.3.0: the skills use the engine's new features instead of the 0.2.x workarounds.
