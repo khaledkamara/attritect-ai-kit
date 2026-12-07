@@ -2,8 +2,12 @@
 
 The kit's version follows the Attritect packages it describes: kit 0.2.x is written for Attritect 0.2.x.
 
-## Unreleased
+## 0.3.3 (2026-12-07)
 
+- `attritect-install` asks before changing the project's files, changes nothing outside the project, and no longer
+  tells the assistant to install the rest of the kit: it suggests it to the user instead. It names the other skills
+  instead of `.claude/skills/...` paths, which don't exist in the plugin. (Anthropic's plugin directory refuses
+  plugins that make lasting changes or install skills without asking.)
 - Claude Code plugin: `claude plugin marketplace add khaledkamara/attritect-ai-kit`, then
   `claude plugin install attritect@attritect`.
 - Every skill has `license` and `compatibility` in its frontmatter (Agent Skills spec), for skill directories.

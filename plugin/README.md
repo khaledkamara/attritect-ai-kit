@@ -26,6 +26,13 @@ Code, Cursor, GitHub Copilot, Windsurf, Codex and Gemini) is at
 
 The skills hold instructions only: no scripts, hooks or servers, and they send no data anywhere.
 
+## What they change
+
+The skills edit your project's source files when you ask for a feature (entities, page models, rules, translations,
+tests) and run `dotnet build` and `dotnet test`. `attritect-install` adds package references and edits the DbContext
+and `Program.cs`; it lists those files and waits for your go-ahead first. They never change anything outside the
+project, and never install tools, plugins or other skills.
+
 ## License
 
 MIT. Attritect and these skills are free and open source.
