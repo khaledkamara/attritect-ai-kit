@@ -1,6 +1,6 @@
 {
   "name": "attritect",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Skills for building .NET apps on Attritect: add a complete CRUD feature, page models, relations, business rules, security and multi-tenancy, Arabic/English translations, and installing Attritect into an existing project.",
   "author": {
     "name": "Attritect",

@@ -2,6 +2,13 @@
 
 The kit's version follows the Attritect packages it describes: kit 0.2.x is written for Attritect 0.2.x.
 
+## 0.3.4 (2026-12-07)
+
+- The six feature skills say what to do when there is no Attritect project yet: tell the user to create one with
+  `dotnet new install Attritect.Templates` and `dotnet new attritect-minimal` (or another template), or use
+  `attritect-install` for an existing .NET project. This helps when a skill is installed on its own from a skill
+  directory.
+
 ## 0.3.3 (2026-12-07)
 
 - `attritect-install` asks before changing the project's files, changes nothing outside the project, and no longer
