@@ -41,6 +41,16 @@ the current folder), `-Force` / `--force` (see below).
 you already have one that differs, the kit's version is saved next to it as `*.attritect-new` for you to merge.
 The kit's own files (skills, tool rules) are replaced, so **running the installer again updates the kit**.
 
+**Claude Code plugin** (skills only, kept up to date by Claude Code):
+
+```bash
+claude plugin marketplace add khaledkamara/attritect-ai-kit
+claude plugin install attritect@attritect
+```
+
+The skills then show as `/attritect:attritect-add-feature` and so on, in every project. `AGENTS.md` isn't part of
+the plugin: install it with the script above, or copy it from `kit/`, so the project's rules and names are there too.
+
 Prefer to look first? Download `attritect-ai-kit.zip` from the [latest release](https://github.com/khaledkamara/attritect-ai-kit/releases/latest)
 and copy its contents (including the dot-folders) into your repository.
 
@@ -79,6 +89,8 @@ and copy its contents (including the dot-folders) into your repository.
 
 The kit's version follows the Attritect packages it describes (kit 0.3.x for Attritect 0.3.x). See
 [CHANGELOG.md](CHANGELOG.md).
+
+Releasing: `VERSION` and `version` in `.claude-plugin/plugin.json` change together (Claude Code users get an update only when the plugin version changes); `claude plugin validate . --strict` must pass.
 
 ## Contributing
 

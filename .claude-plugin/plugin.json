@@ -1,0 +1,24 @@
+{
+  "name": "attritect",
+  "version": "0.3.2",
+  "description": "Skills for building .NET apps on Attritect: add a complete CRUD feature, page models, relations, business rules, security and multi-tenancy, Arabic/English translations, and installing Attritect into an existing project.",
+  "author": {
+    "name": "Attritect",
+    "url": "https://attritect.io"
+  },
+  "homepage": "https://attritect.io/ai.html",
+  "repository": "https://github.com/khaledkamara/attritect-ai-kit",
+  "license": "MIT",
+  "keywords": [
+    "dotnet",
+    "csharp",
+    "crud",
+    "aspnetcore",
+    "ef-core",
+    "multi-tenancy",
+    "arabic"
+  ],
+  "skills": [
+    "./kit/.claude/skills"
+  ]
+}

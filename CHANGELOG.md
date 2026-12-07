@@ -2,6 +2,12 @@
 
 The kit's version follows the Attritect packages it describes: kit 0.2.x is written for Attritect 0.2.x.
 
+## Unreleased
+
+- Claude Code plugin: `claude plugin marketplace add khaledkamara/attritect-ai-kit`, then
+  `claude plugin install attritect@attritect`.
+- Every skill has `license` and `compatibility` in its frontmatter (Agent Skills spec), for skill directories.
+
 ## 0.3.2 (2026-12-06)
 
 For Attritect 0.3.2.

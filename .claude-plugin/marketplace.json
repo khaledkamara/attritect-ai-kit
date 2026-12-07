@@ -1,0 +1,12 @@
+{
+  "name": "attritect",
+  "description": "Skills for building .NET apps on Attritect: CRUD pages, lookups, rules, security and multi-tenancy, translations.",
+  "owner": { "name": "Attritect", "url": "https://attritect.io" },
+  "plugins": [
+    {
+      "name": "attritect",
+      "source": "./",
+      "description": "Skills for building .NET apps on Attritect: add a complete CRUD feature, page models, relations, business rules, security and multi-tenancy, Arabic/English translations, and installing Attritect into an existing project."
+    }
+  ]
+}
