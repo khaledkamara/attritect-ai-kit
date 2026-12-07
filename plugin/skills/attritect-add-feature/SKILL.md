@@ -1,0 +1,155 @@
+---
+name: attritect-add-feature
+description: Add one or more complete CRUD features to an Attritect project end to end - entities, EF configuration, page models, lookups, rules, translations, tests - and prove it with build and tests. Use when asked to add a new screen, list, or "manage X" feature, or to build a set of features.
+license: MIT
+compatibility: For projects built on Attritect 0.3 (.NET 10, EF Core). Plain Markdown, usable by any assistant that reads SKILL.md.
+---
+
+# Add a complete CRUD feature
+
+This skill has what a typical feature needs: read it alone for a whole feature. Open another skill only for what it
+doesn't cover:
+
+| Only when you need | Skill |
+|---|---|
+| Every `[CrudPage]` / property option | `attritect-crud-page` |
+| Master-detail (`[Parent]`), row actions, computed values (`PageMapper`) | `attritect-relations` |
+| Handlers for many pages, behaviors, several saves in one transaction | `attritect-rules` |
+| Roles and permissions, restricted fields, row rules, custom data access | `attritect-security` |
+| Arabic search, right to left, dates | `attritect-localization` |
+
+Use the project names in `AGENTS.md` ("This project"). The examples are the public API: you don't need to look
+inside the Attritect packages.
+
+## 0. Decide, before coding
+
+For each page: id (plural, lowercase, dashes: `session-types`), entity (`SessionType`), fields (type, required, max
+length, unique, default), tenancy (`Tenant`, `Shared`, `SharedWithTenantRows`), lookups, rules. If something unclear
+matters, ask; otherwise choose the safe default (`Tenant`, required text with `SafeText(100)`) and say so in the report.
+
+## 1. Entities (Domain) and EF (Infrastructure)
+
+```csharp
+public class Course
+{
+    public int Id { get; set; }
+    public int TenantId { get; set; }                 // Tenant / SharedWithTenantRows pages; never a [Field]
+    public string Title { get; set; } = "";
+    public CourseLevel Level { get; set; }
+    public decimal? Price { get; set; }
+    public int CategoryId { get; set; }
+    public Category Category { get; set; } = null!;   // navigation: lookups and flattened columns use it
+}
+
+public enum CourseLevel { Beginner = 1, Advanced = 2 }   // start at 1: 0 is "not sent"
+```
+
+- Add a `DbSet<T>` to the DbContext and an `IEntityTypeConfiguration<T>`: max lengths matching `[SafeText(n)]`,
+  `HasPrecision` for decimals, relationships (`OnDelete(DeleteBehavior.Restrict)` when a rule blocks the delete), a
+  unique index per `[Unique]` (include `TenantId` for per-tenant uniqueness).
+- **Migrations**: follow "Schema changes" in `AGENTS.md`. If the project has no migrations yet, add none:
+  development creates the tables from the model. If it has migrations, add one
+  (`dotnet ef migrations add Add<Feature> --project <Infrastructure> --startup-project <Web>`) and check it only
+  touches the new tables. If one owner adds migrations, add none and say what's needed.
+
+## 2. Page models (Application)
+
+```csharp
+using System.ComponentModel.DataAnnotations;
+using Attritect.Abstractions;
+
+[CrudPage("courses", Entity = typeof(Course), Title = "Courses", ItemTitle = "Course",
+    DefaultSort = "Title", LookupText = "Title", Tenancy = TenantScope.Tenant)]
+public class CourseModel
+{
+    public int Id { get; set; }
+
+    [Grid(Sortable = true), Search(Op.Contains), Field, Required, SafeText(150), Unique]
+    public string Title { get; set; } = "";
+
+    [Grid, Search(Op.In), Field]
+    public CourseLevel Level { get; set; } = CourseLevel.Beginner;     // initializer = the form's starting value
+
+    [Grid(Sortable = true), Search(Op.Between), Field, Range(typeof(decimal), "0", "100000")]
+    public decimal? Price { get; set; }                                 // nullable = optional
+
+    [Lookup(typeof(CategoryModel)), Field(Label = "Category"), Required]
+    public int CategoryId { get; set; }                                 // a lookup: searchable with Eq, checked on save
+
+    [Grid(Title = "Category", Sortable = true)]
+    public string? CategoryName { get; set; }                           // flattened: Category.Name, in SQL
+}
+```
+
+- Names match the entity, or start with a navigation (`CategoryName`). Only `[Field]` properties are written; never
+  the key, audit fields or `TenantId`.
+- Enum labels: `[Display(Name = "Beginner")]` on the members (namespace `System.ComponentModel.DataAnnotations`).
+- The API filters only on `[Search]` properties (lookups and parents count): `?f.title=web`, `?f.price.from=10`,
+  `?f.level=Beginner,Advanced`. Any other `f.*` key is a 400, like a sort on a column that isn't `Sortable`.
+- The engine already does: paging, sorting, filtering in SQL, 404 for other tenants' rows, 400 for a missing,
+  hidden or deleted lookup row, `[Unique]` checks, `[Range]` / `[Required]` / `[SafeText]` messages.
+
+## 3. Rules (only what attributes can't say)
+
+One events class next to the page; found automatically.
+
+```csharp
+public class CategoryEvents(ICrudReader<CourseModel> courses) : CrudPageEvents<CategoryModel>
+{
+    protected override Task OnValidatingAsync(Validating<CategoryModel> e, CancellationToken ct)
+    {
+        if (e.Model.Name.StartsWith('-')) e.AddError("name", "A name can't start with a dash.");   // 400 on that field
+        return Task.CompletedTask;
+    }
+
+    protected override async Task OnDeletingAsync(Deleting<CategoryModel> e, CancellationToken ct)
+    {
+        var used = await courses.ListAsync(new PageQuery
+        {
+            Size = 1,
+            Filters = new Dictionary<string, string> { ["categoryId"] = Convert.ToString(e.Id, CultureInfo.InvariantCulture)! },
+        }, ct);
+        if (used.Total > 0) e.Cancel("The category has courses.");                                // 409
+    }
+}
+```
+
+- Other hooks: `OnCreatingAsync` / `OnUpdatingAsync` (change `e.Model`; `e.Original` on update), `OnListingAsync`.
+- `ICrudReader<T>` reads as the caller (tenant and rules apply). `FindAsync(id)` returns null for a row the caller
+  can't see: leave that case to the engine's lookup check. `ListAsync` filters like the API: `[Search]` fields only.
+- Error field names are camelCase JSON names. Messages are English translation keys; values go in as arguments
+  (`e.AddError("seats", "Only {0} seats left.", left)`), never concatenated.
+- A value only the rule sets: `[ServerSet]` without `[Field]`, set in `OnCreatingAsync`.
+
+## 4. Translations
+
+Every new title, label, enum label and message is a key **spelled exactly as the English text**. Add one line per
+text to each `SharedResource.<culture>.resx` that isn't English, with your edit tool (no scripts), before `</root>`:
+
+```xml
+  <data name="The category has courses." xml:space="preserve"><value>التصنيف يحتوي على دورات.</value></data>
+```
+
+Escape `&` as `&amp;`. The engine already translates its own messages and validation texts.
+
+## 5. Tests
+
+Follow the existing tests' style and factory (the project's `AppFactory` / tenant clients). Per page, keep it short:
+
+- create → get → list (one filter, one sort) → update → delete;
+- a missing required field → 400 naming it; a duplicate `[Unique]` → 400;
+- each rule: one test that breaks it (400 or 409) and, where useful, one that passes;
+- tenant pages: another tenant gets 404 on get, update and delete and doesn't see the row in lists (the template's
+  `TenancyTests` has a helper for this; call it for every tenant page).
+
+## 6. Prove it, once
+
+1. `dotnet build` when the whole change is written (and earlier only when you need the compiler's answer). Fix every
+   error and CRUD0xx diagnostic; never suppress one.
+2. `dotnet test`, run as it is: no pipes, redirects or log files. Failures print the test name, Expected and Actual.
+3. Fix, then run `dotnet test` again. If a failure is outside this feature, report it instead of changing unrelated code.
+
+## 7. Report
+
+Files added and changed, the tenancy and defaults you chose, the permissions to grant (`crud:{page}:{action}`), and
+the build and test results. Mention anything you assumed.

@@ -90,7 +90,7 @@ and copy its contents (including the dot-folders) into your repository.
 The kit's version follows the Attritect packages it describes (kit 0.3.x for Attritect 0.3.x). See
 [CHANGELOG.md](CHANGELOG.md).
 
-Releasing: `VERSION` and `version` in `.claude-plugin/plugin.json` change together (Claude Code users get an update only when the plugin version changes); `claude plugin validate . --strict` must pass.
+Releasing: `VERSION` and `version` in `plugin/.claude-plugin/plugin.json` change together (Claude Code users get an update only when the plugin version changes); `claude plugin validate . --strict` and `claude plugin validate ./plugin --strict` must pass. `plugin/` holds only the skills (copied by `scripts/sync.ps1`), so Anthropic's plugin directory accepts it.
 
 ## Contributing
 

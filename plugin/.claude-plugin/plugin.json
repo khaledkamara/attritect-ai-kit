@@ -17,8 +17,5 @@
     "ef-core",
     "multi-tenancy",
     "arabic"
-  ],
-  "skills": [
-    "./kit/.claude/skills"
   ]
 }
