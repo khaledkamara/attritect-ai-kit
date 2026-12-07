@@ -17,5 +17,8 @@
     "ef-core",
     "multi-tenancy",
     "arabic"
-  ]
+  ],
+  "documentationUrl": "https://attritect.io/ai.html",
+  "supportUrl": "https://github.com/khaledkamara/attritect-ai-kit/issues",
+  "privacyPolicyUrl": "https://attritect.io/privacy.html"
 }
