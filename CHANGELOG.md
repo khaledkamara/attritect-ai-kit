@@ -2,6 +2,10 @@
 
 The kit's version follows the Attritect packages it describes: kit 0.2.x is written for Attritect 0.2.x.
 
+## 0.3.5 (2026-12-12)
+
+- The six feature skills no longer show a `dotnet new install` command when there is no project yet. They point the user to https://attritect.io/templates.html instead. (Anthropic's plugin directory refused 0.3.4 as needing a person's approval; this was the only text added in 0.3.4, so we removed it.)
+
 ## 0.3.4 (2026-12-07)
 
 - The six feature skills say what to do when there is no Attritect project yet: tell the user to create one with
