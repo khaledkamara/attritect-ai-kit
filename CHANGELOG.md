@@ -2,6 +2,13 @@
 
 The kit's version follows the Attritect packages it describes: kit 0.2.x is written for Attritect 0.2.x.
 
+## 0.3.6 (2026-12-13)
+
+From the transcript of benchmark pilot 4 (fewer turns, fewer wasted runs):
+
+- `AGENTS.md`: run tests with exactly `dotnet test` (`--no-build` only right after a build). `--nologo`, `--logger` and `--output` fail or run no tests with this test runner. Edit files with the edit tool, not `sed -i` or scripts.
+- `attritect-add-feature` now has the master-detail (`[Parent]`) example, the search operators, a rule between two fields and a rule that needs another page's rows, so a typical feature needs no other skill.
+
 ## 0.3.5 (2026-12-12)
 
 - The six feature skills no longer show a `dotnet new install` command when there is no project yet. They point the user to https://attritect.io/templates.html instead. (Anthropic's plugin directory refused 0.3.4 as needing a person's approval; this was the only text added in 0.3.4, so we removed it.)
