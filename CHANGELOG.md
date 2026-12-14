@@ -4,10 +4,10 @@ The kit's version follows the Attritect packages it describes: kit 0.2.x is writ
 
 ## 0.3.7 (2026-12-14)
 
-Two experiments in `attritect-add-feature`, marked `EXPERIMENT-1` and `EXPERIMENT-2`, to be kept or removed after the next full benchmark:
+From the first full benchmark (3 apps, 18 runs):
 
-- A table of what a requirement becomes (required, unique, a rule between fields, a rule across rows, a delete that is refused).
-- Group a page's refusals into one test instead of one test method each.
+- `attritect-add-feature`: tests group a page's refusals into one test (test code fell about 29%, the isolation and rule tests stayed).
+- `attritect-add-feature` and `attritect-relations` give the namespace of `PageMapper` (`Attritect.Core.Mapping`) and a computed-value example. In the inventory runs the AI spent turns searching the NuGet cache for it.
 
 ## 0.3.6 (2026-12-13)
 
