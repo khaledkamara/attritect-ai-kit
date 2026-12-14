@@ -6,7 +6,7 @@ The kit's version follows the Attritect packages it describes: kit 0.2.x is writ
 
 From the transcript of benchmark pilot 4 (fewer turns, fewer wasted runs):
 
-- `AGENTS.md`: run tests with exactly `dotnet test` (`--no-build` only right after a build). `--nologo`, `--logger` and `--output` fail or run no tests with this test runner. Edit files with the edit tool, not `sed -i` or scripts.
+- `AGENTS.md`: in a project from an Attritect template, run plain `dotnet test` (`--no-build` after a build, `--filter` for one failing test). `--nologo`, `--logger` and `--output` fail or run no tests with that test runner; other projects use the options their runner accepts. Prefer the edit tool to `sed -i` and scripts.
 - `attritect-add-feature` now has the master-detail (`[Parent]`) example, the search operators, a rule between two fields and a rule that needs another page's rows, so a typical feature needs no other skill.
 - `attritect-add-feature` shows the tests with `PageApi` (one page's API as one signed-in client, in the clean architecture, DDD and N-tier templates), so the AI no longer writes its own HTTP test helpers.
 - `attritect-add-feature` lists the event hooks with their event types (`Validating<T>`, `Creating<T>` and so on) and `FieldType.TextArea`, the only things the AI went to other skills for in pilot 5.
