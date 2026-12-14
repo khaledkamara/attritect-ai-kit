@@ -8,6 +8,7 @@ From the transcript of benchmark pilot 4 (fewer turns, fewer wasted runs):
 
 - `AGENTS.md`: run tests with exactly `dotnet test` (`--no-build` only right after a build). `--nologo`, `--logger` and `--output` fail or run no tests with this test runner. Edit files with the edit tool, not `sed -i` or scripts.
 - `attritect-add-feature` now has the master-detail (`[Parent]`) example, the search operators, a rule between two fields and a rule that needs another page's rows, so a typical feature needs no other skill.
+- `attritect-add-feature` shows the tests with `PageApi` (one page's API as one signed-in client, in the clean architecture, DDD and N-tier templates), so the AI no longer writes its own HTTP test helpers.
 
 ## 0.3.5 (2026-12-12)
 
