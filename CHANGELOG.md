@@ -8,6 +8,7 @@ From the first full benchmark (3 apps, 18 runs):
 
 - `attritect-add-feature`: tests group a page's refusals into one test (test code fell about 29%, the isolation and rule tests stayed).
 - `attritect-add-feature` and `attritect-relations` give the namespace of `PageMapper` (`Attritect.Core.Mapping`) and a computed-value example. In the inventory runs the AI spent turns searching the NuGet cache for it.
+- `AGENTS.md` and `attritect-add-feature`: write a feature's files in one message, and build and test in one command (turns were the weakest benchmark ratio).
 
 ## 0.3.6 (2026-12-13)
 
