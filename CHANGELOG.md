@@ -2,6 +2,13 @@
 
 The kit's version follows the Attritect packages it describes: kit 0.2.x is written for Attritect 0.2.x.
 
+## 0.3.7 (2026-12-14)
+
+Two experiments in `attritect-add-feature`, marked `EXPERIMENT-1` and `EXPERIMENT-2`, to be kept or removed after the next full benchmark:
+
+- A table of what a requirement becomes (required, unique, a rule between fields, a rule across rows, a delete that is refused).
+- Group a page's refusals into one test instead of one test method each.
+
 ## 0.3.6 (2026-12-13)
 
 From the transcript of benchmark pilot 4 (fewer turns, fewer wasted runs):
