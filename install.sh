@@ -53,7 +53,7 @@ fi
 
 wanted() {   # is this kit file wanted for the chosen tools?
   local f="$1" t
-  case "$f" in AGENTS.md|.claude/skills/*) return 0 ;; esac
+  case "$f" in AGENTS.md|.attritect/*|.claude/skills/*) return 0 ;; esac
   for t in "${tools[@]}"; do
     case "$t:$f" in
       all:*|claude:CLAUDE.md|cursor:.cursor/*|copilot:.github/*|windsurf:.windsurf/*) return 0 ;;
