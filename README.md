@@ -1,12 +1,23 @@
 # Attritect AI kit
 
-Rules and skills that teach AI coding assistants how to build with [Attritect](https://attritect.io), the
-architecture engine for attribute-driven .NET apps: **Claude Code, Cursor, GitHub Copilot, Windsurf, Codex and
-Gemini**.
+Rules and skills that teach AI coding assistants how to build with [Attritect](https://attritect.io): **Claude
+Code, Cursor, GitHub Copilot, Windsurf, Codex and Gemini**.
 
-With Attritect, one C# class is a full CRUD page: list, search, validation, permissions and multi-tenancy. Your
-assistant writes that class instead of a controller, DTOs, queries and validators: far less code to generate, far
-fewer tokens, and fewer places to make mistakes. This kit makes sure it knows how.
+Attritect is one pattern in four languages: each screen is one annotated class, and the engine runs the secure CRUD
+API for it (list, search, validation, permissions and multi-tenancy). Your assistant writes that class instead of a
+controller, DTOs, queries and validators: far less code to generate, and fewer places to make mistakes. This kit
+makes sure it knows how, in whichever language the project uses.
+
+| Language | Library | Guide in the kit |
+|---|---|---|
+| C# (.NET 10) | [Attritect](https://github.com/khaledkamara/Attritect) | `.attritect/dotnet.md` and the skills |
+| TypeScript | [Attritect.TypeScript](https://github.com/khaledkamara/Attritect.TypeScript) | `.attritect/typescript.md` |
+| PHP 8.2+ | [Attritect.PHP](https://github.com/khaledkamara/Attritect.PHP) | `.attritect/php.md` |
+| Python 3.11+ | [Attritect.Python](https://github.com/khaledkamara/Attritect.Python) | `.attritect/python.md` |
+
+`AGENTS.md` looks at the project file nearest the code being changed (`.csproj`, `package.json`, `composer.json`,
+`pyproject.toml` or `requirements.txt`) and sends the assistant to that language's guide only. A repository with more
+than one (say, a .NET API and a Python service) is decided per folder.
 
 ## Install
 
@@ -57,23 +68,27 @@ and copy its contents (including the dot-folders) into your repository.
 ### After installing
 
 1. Open `AGENTS.md` and fill in the **This project** table: your project folders, tenant column, translation files
-   and build command.
+   and build command. Leave out the rows of languages you don't use.
 2. Commit. Every developer's assistant now follows the same rules.
 3. Project not on Attritect yet? Ask your assistant: *"Add Attritect to this project using the attritect-install
    skill."*
-4. Starting from scratch? `dotnet new install Attritect.Templates` then `dotnet new attritect-cleanarch -n MyApp`:
-   every template already includes this kit.
+4. Starting a .NET project from scratch? `dotnet new install Attritect.Templates` then
+   `dotnet new attritect-cleanarch -n MyApp`: every template already includes this kit.
 
 ## What's inside
 
 | File | Used by |
 |---|---|
-| `AGENTS.md` | The rules: how Attritect works, do's and don'ts, where the engine's guarantees end, fixes for `CRUDxxx` build errors. Read by most assistants. |
+| `AGENTS.md` | Which guide to read for which project, and the **This project** table. Read by most assistants. |
+| `.attritect/dotnet.md` | Attritect for .NET: how it works, do's and don'ts, where the engine's guarantees end, fixes for `CRUDxxx` build errors |
+| `.attritect/typescript.md`, `.attritect/php.md`, `.attritect/python.md` | The same for TypeScript, PHP and Python, with each language's attributes, events, tests and `CRUDxxx` codes |
 | `CLAUDE.md` | Claude Code (imports `AGENTS.md`) |
 | `.cursor/rules/attritect.mdc` | Cursor |
 | `.github/copilot-instructions.md`, `.github/prompts/add-crud-feature.prompt.md` | GitHub Copilot, and its `/add-crud-feature` prompt |
 | `.windsurf/rules/attritect.md` | Windsurf |
-| `.claude/skills/attritect-*/SKILL.md` | The skills. Claude Code loads them as skills; other assistants read them as instructions. |
+| `.claude/skills/attritect-*/SKILL.md` | The .NET skills. Claude Code loads them as skills; other assistants read them as instructions. |
+
+The skills are for .NET (C#) projects:
 
 | Skill | What it does |
 |---|---|

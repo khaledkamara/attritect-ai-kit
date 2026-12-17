@@ -2,13 +2,26 @@
 
 The kit's version follows the Attritect packages it describes: kit 0.2.x is written for Attritect 0.2.x.
 
-## 0.3.7 (2026-12-14)
+## 0.3.8 (2026-12-17)
 
 From the first full benchmark (3 apps, 18 runs):
 
 - `attritect-add-feature`: tests group a page's refusals into one test (test code fell about 29%, the isolation and rule tests stayed).
 - `attritect-add-feature` and `attritect-relations` give the namespace of `PageMapper` (`Attritect.Core.Mapping`) and a computed-value example. In the inventory runs the AI spent turns searching the NuGet cache for it.
 - `AGENTS.md` and `attritect-add-feature`: write a feature's files in one message, and build and test in one command (turns were the weakest benchmark ratio).
+
+## 0.3.7 (2026-12-15)
+
+One kit for all four Attritect libraries: C#, TypeScript, PHP and Python.
+
+- `AGENTS.md` is now a router: it looks at the project file nearest the code (`.csproj`, `package.json`,
+  `composer.json`, `pyproject.toml` or `requirements.txt`) and sends the assistant to that language's guide only. A
+  repository with more than one language is decided per folder. The **This project** table stays in `AGENTS.md`.
+- The .NET rules moved unchanged to `.attritect/dotnet.md`. New guides: `.attritect/typescript.md`,
+  `.attritect/php.md` and `.attritect/python.md`, from the Attritect.TypeScript, Attritect.PHP and Attritect.Python
+  repositories.
+- The skills say they are for .NET only. The Cursor, Copilot and Windsurf rules and `CLAUDE.md` name all four guides.
+- Both installers always install `.attritect/`, whichever assistant you pick.
 
 ## 0.3.6 (2026-12-13)
 

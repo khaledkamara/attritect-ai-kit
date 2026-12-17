@@ -43,7 +43,7 @@ jobs:
           Set-Content (Join-Path $own 'AGENTS.md') 'my own rules'
           ./install.ps1 -Source kit -Path $own -Tool cursor
           if ((Get-Content (Join-Path $own 'AGENTS.md') -Raw).Trim() -ne 'my own rules') { throw 'AGENTS.md was overwritten' }
-          foreach ($f in 'AGENTS.md.attritect-new', '.cursor/rules/attritect.mdc', '.claude/skills/attritect-install/SKILL.md') {
+          foreach ($f in 'AGENTS.md.attritect-new', '.cursor/rules/attritect.mdc', '.attritect/dotnet.md', '.attritect/python.md', '.claude/skills/attritect-install/SKILL.md') {
             if (-not (Test-Path (Join-Path $own $f))) { throw "missing $f" }
           }
           if (Test-Path (Join-Path $own 'CLAUDE.md')) { throw 'CLAUDE.md installed for -Tool cursor' }
@@ -59,7 +59,7 @@ jobs:
           own="$RUNNER_TEMP/sh-own"; mkdir -p "$own"; echo 'my own rules' > "$own/AGENTS.md"
           bash install.sh --source kit --path "$own" --tool copilot
           [ "$(cat "$own/AGENTS.md")" = 'my own rules' ] || { echo 'AGENTS.md was overwritten'; exit 1; }
-          for f in AGENTS.md.attritect-new .github/copilot-instructions.md .claude/skills/attritect-install/SKILL.md; do
+          for f in AGENTS.md.attritect-new .github/copilot-instructions.md .attritect/typescript.md .attritect/php.md .claude/skills/attritect-install/SKILL.md; do
             [ -f "$own/$f" ] || { echo "missing $f"; exit 1; }
           done
           [ ! -e "$own/CLAUDE.md" ] || { echo 'CLAUDE.md installed for --tool copilot'; exit 1; }

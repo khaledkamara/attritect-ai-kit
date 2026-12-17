@@ -66,7 +66,7 @@ try {
     $files = Get-ChildItem $kit -Recurse -File -Force | ForEach-Object { $_.FullName.Substring($kit.Length).TrimStart('\', '/').Replace('\', '/') }
     $chosen = $files | Where-Object {
         $f = $_
-        if ($f -eq 'AGENTS.md' -or $f.StartsWith('.claude/skills/')) { return $true }     # every assistant reads these
+        if ($f -eq 'AGENTS.md' -or $f.StartsWith('.attritect/') -or $f.StartsWith('.claude/skills/')) { return $true }     # every assistant reads these
         if ($all) { return $true }
         foreach ($t in $Tool) { foreach ($p in $byTool[$t]) { if ($f -eq $p -or ($p.EndsWith('/') -and $f.StartsWith($p))) { return $true } } }
         return $false
